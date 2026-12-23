@@ -3,355 +3,269 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>bytebucht.io — websites die arbeiten</title>
+  <title>bytebucht.io — Websites die arbeiten</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #0c0e0d;
-      --bg-raised: #111411;
-      --bg-inset:  #090b0a;
-      --text:      #c8d8c8;
-      --dim:       #4a5e4a;
-      --dimmer:    #2e3c2e;
-      --green:     #22c55e;
-      --amber:     #f59e0b;
-      --white:     #f0f4f0;
-      --border:    #1c2a1c;
-      --border-mid:#263226;
-      --mono:      'JetBrains Mono', 'Courier New', monospace;
-      --ease-out:  cubic-bezier(0.23, 1, 0.32, 1);
+      /* 60 / 30 / CTA palette */
+      --bg:          #344055;
+      --bg-raised:   #3d4c62;
+      --bg-inset:    #2c3849;
+      --bg-section:  #2f3d52;
+
+      --accent:      #E3D985;   /* 30% — yellow-gold */
+      --accent-dim:  rgba(227,217,133,.18);
+      --cta:         #BCD8C1;   /* buttons */
+      --cta-hover:   #a9cab0;
+
+      --text:        #D6DBB2;   /* body on dark */
+      --text-muted:  rgba(214,219,178,.55);
+      --text-dimmer: rgba(214,219,178,.32);
+      --heading:     #f0ece0;   /* warm near-white for headings */
+
+      --border:      rgba(227,217,133,.1);
+      --border-mid:  rgba(227,217,133,.2);
+
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', 'Courier New', monospace;
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
-    html {
-      font-size: 100%;
-      -webkit-font-smoothing: antialiased;
-    }
+    html { font-size: 100%; -webkit-font-smoothing: antialiased; }
 
     body {
-      font-family: var(--mono);
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
     }
 
     /* ─── SCROLL REVEAL ─── */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+      transform: translateY(20px);
+      transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out);
     }
     .reveal.visible { opacity: 1; transform: none; }
-
     @media (prefers-reduced-motion: reduce) {
       .reveal { transform: none; transition: opacity 300ms ease; }
     }
+
+    /* ─── LAYOUT ─── */
+    main { padding-top: 60px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 36px; }
+    .section { padding: 108px 0; }
+    .section + .section { border-top: 1px solid var(--border); }
+    .section-alt { background: var(--bg-section); }
+    .section-inset { background: var(--bg-inset); }
+
+    /* ─── EYEBROW LABEL ─── */
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: block;
+    }
+    .label::before { content: '// '; opacity: .6; }
 
     /* ─── NAV ─── */
     .nav {
       position: fixed;
       inset: 0 0 auto;
       z-index: 100;
-      height: 48px;
-      background: rgba(12,14,13,0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      height: 60px;
+      background: rgba(44, 56, 73, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      transition: border-color 200ms ease;
+      transition: border-color 200ms ease, background 200ms ease;
     }
-
-    .nav.scrolled { border-color: var(--border-mid); }
-
+    .nav.scrolled {
+      background: rgba(44, 56, 73, 0.96);
+      border-color: var(--border-mid);
+    }
     .nav-inner {
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 0 32px;
-      width: 100%;
+      padding: 0 36px;
+      height: 100%;
       display: flex;
       align-items: center;
       gap: 0;
     }
-
     .nav-logo {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--green);
+      color: var(--accent);
       text-decoration: none;
-      letter-spacing: -0.02em;
-      margin-right: 32px;
+      margin-right: 40px;
       flex-shrink: 0;
+      letter-spacing: -.02em;
     }
-
-    .nav-logo::before { content: '> '; color: var(--dim); }
-
     .nav-links {
       display: flex;
       list-style: none;
-      gap: 0;
       flex: 1;
     }
-
     .nav-links a {
-      font-size: 12px;
-      color: var(--dim);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
       text-decoration: none;
-      padding: 4px 14px;
+      padding: 6px 14px;
       transition: color 120ms ease;
     }
-
     .nav-links a:hover { color: var(--text); }
-
-    .nav-links li:not(:last-child) a::after {
-      content: ' /';
-      color: var(--dimmer);
-    }
-
     .nav-cta {
       flex-shrink: 0;
-      font-family: var(--mono);
-      font-size: 12px;
+      font-family: var(--sans);
+      font-size: 13px;
       font-weight: 600;
-      color: var(--bg);
-      background: var(--green);
-      padding: 6px 16px;
+      color: var(--bg-inset);
+      background: var(--cta);
+      padding: 8px 20px;
       text-decoration: none;
       transition: background 120ms ease, transform 100ms ease;
+      border-radius: 2px;
     }
-
-    .nav-cta:hover { background: #16a34a; }
+    .nav-cta:hover { background: var(--cta-hover); }
     .nav-cta:active { transform: scale(0.97); }
 
-    /* ─── LAYOUT ─── */
-    main { padding-top: 48px; }
-    .container { max-width: 1000px; margin: 0 auto; padding: 0 32px; }
-    .section { padding: 112px 0; }
-    .section + .section { border-top: 1px solid var(--border); }
-
-    /* ─── PROMPT LINE ─── */
-    .prompt {
-      font-size: 12px;
-      color: var(--dim);
-      margin-bottom: 48px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    /* ─── HEADINGS ─── */
+    .h-xl {
+      font-size: clamp(46px, 7.5vw, 80px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -.04em;
+      color: var(--heading);
+    }
+    .h-xl em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .h-lg {
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -.035em;
+      color: var(--heading);
+    }
+    .h-md {
+      font-size: clamp(20px, 2.8vw, 32px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.025em;
+      color: var(--heading);
+    }
+    .subtext {
+      font-size: 16px;
+      line-height: 1.72;
+      color: var(--text-muted);
+      max-width: 500px;
     }
 
-    .prompt::before { content: '$'; color: var(--green); font-weight: 700; }
-
-    .prompt-path { color: var(--green); }
-    .prompt-cmd  { color: var(--text); }
-    .prompt-flag { color: var(--dim); }
-
-    /* ─── CURSOR BLINK ─── */
+    /* ─── CURSOR ─── */
     .cursor {
       display: inline-block;
-      width: 10px;
-      height: 1.1em;
-      background: var(--green);
+      width: 3px;
+      height: .88em;
+      background: var(--accent);
       vertical-align: text-bottom;
+      margin-left: 3px;
       animation: blink 1.1s step-end infinite;
-      margin-left: 2px;
     }
-
     @keyframes blink {
       0%, 49% { opacity: 1; }
       50%, 100% { opacity: 0; }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .cursor { animation: none; }
-    }
-
-    /* ─── HEADINGS ─── */
-    .h-xl {
-      font-size: clamp(44px, 7vw, 76px);
-      font-weight: 700;
-      line-height: 1.0;
-      letter-spacing: -0.04em;
-      color: var(--white);
-    }
-
-    .h-lg {
-      font-size: clamp(28px, 4vw, 48px);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      color: var(--white);
-    }
-
-    .h-md {
-      font-size: clamp(20px, 2.5vw, 30px);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: var(--white);
-    }
-
-    .subtext {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--dim);
-      max-width: 520px;
-    }
+    @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
 
     /* ─── BUTTONS ─── */
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: var(--mono);
-      font-size: 13px;
+      font-family: var(--sans);
+      font-size: 14px;
       font-weight: 600;
-      padding: 11px 24px;
+      padding: 12px 26px;
       text-decoration: none;
       border: none;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 120ms ease, transform 100ms ease;
+      transition: background 130ms ease, transform 100ms ease, border-color 130ms ease;
+      border-radius: 2px;
     }
-
-    .btn::before { content: '['; color: inherit; opacity: 0.5; }
-    .btn::after  { content: ']'; color: inherit; opacity: 0.5; }
-
     .btn-primary {
-      background: var(--green);
-      color: var(--bg);
+      background: var(--cta);
+      color: var(--bg-inset);
     }
-    .btn-primary:hover { background: #16a34a; }
+    .btn-primary:hover { background: var(--cta-hover); }
     .btn-primary:active { transform: scale(0.97); }
-
     .btn-ghost {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border-mid);
     }
-    .btn-ghost:hover { border-color: var(--dim); color: var(--white); }
+    .btn-ghost:hover { border-color: rgba(227,217,133,.4); color: var(--heading); }
     .btn-ghost:active { transform: scale(0.98); }
-
-    .btn-sm { font-size: 12px; padding: 8px 18px; }
-
-    /* ─── DIVIDER ─── */
-    .rule {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 0;
-    }
-
-    .rule-label {
-      font-size: 11px;
-      color: var(--dimmer);
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin: 48px 0;
-    }
-
-    .rule-label::before,
-    .rule-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--border);
-    }
+    .btn-sm { font-size: 13px; padding: 9px 20px; }
 
     /* ─── HERO ─── */
-    .hero {
-      padding: 112px 0 96px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-output {
-      margin-bottom: 56px;
-    }
-
-    .output-line {
-      font-size: 13px;
-      color: var(--dim);
-      margin-bottom: 4px;
-    }
-
-    .output-line.success { color: var(--green); }
-    .output-line.warn    { color: var(--amber); }
-
-    .hero .h-xl {
-      margin: 24px 0 16px;
-    }
-
-    .hero .subtext {
-      margin-bottom: 48px;
-      max-width: 480px;
-    }
-
+    .hero { padding: 108px 0 96px; border-bottom: 1px solid var(--border); }
+    .hero .h-xl { margin: 0 0 20px; }
+    .hero .subtext { margin-bottom: 44px; }
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 64px;
+      margin-bottom: 60px;
     }
-
-    .hero-flags {
+    .hero-badges {
       display: flex;
       flex-wrap: wrap;
-      gap: 24px;
+      gap: 10px;
     }
-
-    .flag {
+    .badge {
       font-size: 12px;
-      color: var(--dim);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--accent-dim);
+      border: 1px solid rgba(227,217,133,.15);
+      padding: 5px 12px;
+      border-radius: 100px;
     }
-
-    .flag::before { content: '--'; color: var(--dimmer); }
-    .flag b { color: var(--text); font-weight: 500; }
 
     /* ─── FEATURED ─── */
-    .featured-section {
-      padding: 112px 0;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg-inset);
-    }
-
     .featured-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
+      gap: 72px;
+      align-items: center;
     }
-
-    .feat-label {
-      font-size: 11px;
-      color: var(--green);
-      letter-spacing: 0.08em;
-      margin-bottom: 16px;
-    }
-
-    .feat-label::before { content: '// '; }
-
     .feat-price {
-      font-size: 13px;
-      color: var(--dim);
-      margin: 12px 0 28px;
-      border-left: 2px solid var(--green);
-      padding-left: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 14px 0 28px;
+      border-left: 2px solid var(--accent);
+      padding-left: 14px;
     }
-
     .feat-price .amount {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: -0.03em;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -.03em;
+      display: block;
+      line-height: 1.2;
     }
-
     .feat-list {
       list-style: none;
       display: flex;
@@ -359,159 +273,146 @@
       gap: 10px;
       margin-bottom: 32px;
     }
-
     .feat-list li {
-      font-size: 13px;
-      color: var(--dim);
+      font-size: 14px;
+      color: var(--text-muted);
       display: flex;
       align-items: flex-start;
       gap: 10px;
     }
-
     .feat-list li::before {
       content: '✓';
-      color: var(--green);
+      color: var(--cta);
       font-weight: 700;
       flex-shrink: 0;
     }
-
     .feat-footnote {
+      font-family: var(--mono);
       font-size: 11px;
-      color: var(--dimmer);
+      color: var(--text-dimmer);
       margin-top: 20px;
     }
-
     .feat-footnote::before { content: '// '; }
 
     /* Terminal mockup */
     .term-window {
       background: var(--bg-inset);
       border: 1px solid var(--border-mid);
-      font-size: 12px;
+      border-radius: 4px;
+      overflow: hidden;
     }
-
     .term-bar {
-      background: var(--bg-raised);
+      background: rgba(0,0,0,.2);
       border-bottom: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 10px 16px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
-
-    .term-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--border-mid);
-    }
-
+    .term-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--border-mid); }
     .term-title {
+      font-family: var(--mono);
       font-size: 11px;
-      color: var(--dimmer);
+      color: var(--text-dimmer);
       flex: 1;
       text-align: center;
     }
-
     .term-body {
-      padding: 20px;
+      padding: 22px 20px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      min-height: 240px;
+      gap: 5px;
+      min-height: 220px;
     }
-
-    .term-line { color: var(--dim); }
-    .term-line .g { color: var(--green); }
-    .term-line .w { color: var(--white); font-weight: 600; }
-    .term-line .a { color: var(--amber); }
-    .term-line .d { color: var(--dimmer); }
-
-    /* ─── SERVICES ─── */
-    .ls-header {
+    .term-line {
+      font-family: var(--mono);
       font-size: 12px;
-      color: var(--dimmer);
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 4px;
-      display: grid;
-      grid-template-columns: 180px 1fr 100px;
-      gap: 16px;
-    }
-
-    .svc-row {
-      display: grid;
-      grid-template-columns: 180px 1fr 100px;
-      gap: 16px;
-      align-items: start;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-      transition: background 120ms ease;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .svc-row:hover { background: var(--bg-raised); margin: 0 -32px; padding: 20px 32px; }
-    }
-
-    .svc-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--white);
-    }
-
-    .svc-name::before { content: './'; color: var(--green); }
-
-    .svc-desc {
-      font-size: 13px;
-      color: var(--dim);
+      color: var(--text-muted);
       line-height: 1.6;
     }
+    .term-line .g { color: var(--cta); }
+    .term-line .w { color: var(--heading); font-weight: 600; }
+    .term-line .a { color: var(--accent); }
+    .term-line .d { color: var(--text-dimmer); }
 
-    .svc-desc .tag {
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      margin-top: 56px;
+    }
+    .svc-card {
+      background: var(--bg);
+      padding: 36px 32px;
+      transition: background 180ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .svc-card:hover { background: var(--bg-raised); }
+    }
+    .svc-num {
+      font-family: var(--mono);
       font-size: 11px;
-      color: var(--dimmer);
-      margin-top: 8px;
+      color: var(--text-dimmer);
+      letter-spacing: .06em;
+      margin-bottom: 14px;
+    }
+    .svc-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--heading);
+      letter-spacing: -.02em;
+      margin-bottom: 8px;
+    }
+    .svc-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .svc-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
+      margin-bottom: 20px;
     }
-
-    .svc-desc .tag span::before { content: '#'; color: var(--border-mid); }
-
-    .svc-price-col {
+    .svc-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dimmer);
+      background: var(--accent-dim);
+      padding: 3px 8px;
+      border-radius: 100px;
+    }
+    .svc-price {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .svc-link {
       font-size: 13px;
       font-weight: 600;
-      color: var(--amber);
-      text-align: right;
-    }
-
-    .svc-price-col .label {
-      display: block;
-      font-size: 11px;
-      color: var(--dimmer);
-      font-weight: 400;
-    }
-
-    .svc-link {
-      display: block;
-      font-size: 11px;
-      color: var(--green);
+      color: var(--cta);
       text-decoration: none;
-      text-align: right;
-      margin-top: 4px;
-      transition: opacity 120ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 130ms ease;
+      margin-top: 12px;
     }
-
-    .svc-link:hover { opacity: 0.7; }
+    @media (hover: hover) and (pointer: fine) {
+      .svc-link:hover { gap: 8px; }
+    }
 
     /* ─── ANALYSIS ─── */
     .analysis-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 64px;
+      gap: 72px;
       align-items: start;
     }
-
     .check-list {
       list-style: none;
       display: flex;
@@ -519,108 +420,57 @@
       gap: 12px;
       margin: 24px 0;
     }
-
     .check-list li {
-      font-size: 13px;
-      color: var(--dim);
+      font-size: 14px;
+      color: var(--text-muted);
       display: flex;
       align-items: flex-start;
       gap: 10px;
     }
-
     .check-list li::before {
       content: '✓';
-      color: var(--green);
+      color: var(--cta);
       font-weight: 700;
       flex-shrink: 0;
     }
 
     /* ─── FORM ─── */
     .form { display: flex; flex-direction: column; gap: 16px; }
-    .form-group { display: flex; flex-direction: column; gap: 4px; }
-
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-label {
-      font-size: 11px;
-      color: var(--dimmer);
-      letter-spacing: 0.06em;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: .04em;
+      text-transform: uppercase;
     }
-
-    .form-label::before { content: '$ '; color: var(--green); }
-
-    .form-input,
-    .form-textarea {
-      font-family: var(--mono);
-      font-size: 13px;
+    .form-input, .form-textarea {
+      font-family: var(--sans);
+      font-size: 14px;
       color: var(--text);
       background: var(--bg-inset);
       border: 1px solid var(--border-mid);
-      padding: 10px 14px;
+      padding: 11px 16px;
       width: 100%;
       outline: none;
       transition: border-color 130ms ease, box-shadow 130ms ease;
-      -webkit-appearance: none;
-      border-radius: 0;
+      border-radius: 2px;
     }
-
-    .form-textarea { resize: vertical; min-height: 100px; }
-
-    .form-input:focus,
-    .form-textarea:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 1px var(--green);
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--cta);
+      box-shadow: 0 0 0 1px var(--cta);
     }
-
-    .form-input::placeholder,
-    .form-textarea::placeholder { color: var(--dimmer); }
-
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--text-dimmer); }
     .form-submit { width: 100%; justify-content: center; }
-
-    .form-hint {
-      font-size: 11px;
-      color: var(--dimmer);
-      text-align: center;
-    }
-
-    .form-hint::before { content: '// '; }
-
+    .form-hint { font-size: 12px; color: var(--text-dimmer); text-align: center; }
     .form-consent { display: flex; align-items: flex-start; gap: 10px; }
-
-    .form-consent input[type=checkbox] {
-      width: 14px;
-      height: 14px;
-      margin-top: 2px;
-      flex-shrink: 0;
-      accent-color: var(--green);
-    }
-
-    .form-consent-text {
-      font-size: 11px;
-      color: var(--dimmer);
-      line-height: 1.55;
-    }
-
-    .form-consent-text a { color: var(--green); text-decoration: none; }
-
-    .or-rule {
-      position: relative;
-      text-align: center;
-    }
-
-    .or-rule::before {
-      content: '';
-      position: absolute;
-      inset: 50% 0 auto;
-      height: 1px;
-      background: var(--border);
-    }
-
-    .or-rule span {
-      position: relative;
-      background: var(--bg);
-      padding: 0 12px;
-      font-size: 11px;
-      color: var(--dimmer);
-    }
+    .form-consent input[type=checkbox] { width: 15px; height: 15px; margin-top: 2px; flex-shrink: 0; accent-color: var(--cta); }
+    .form-consent-text { font-size: 12px; color: var(--text-dimmer); line-height: 1.55; }
+    .form-consent-text a { color: var(--cta); text-decoration: none; }
+    .or-rule { position: relative; text-align: center; }
+    .or-rule::before { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: var(--border); }
+    .or-rule span { position: relative; background: var(--bg); padding: 0 12px; font-size: 12px; color: var(--text-dimmer); }
 
     /* ─── PROCESS ─── */
     .process-grid {
@@ -628,36 +478,32 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 1px;
       background: var(--border);
-      margin: 48px 0 52px;
+      margin: 52px 0 56px;
     }
-
     .step {
       background: var(--bg);
-      padding: 32px 24px;
+      padding: 36px 28px;
       transition: background 180ms ease;
     }
-
     @media (hover: hover) and (pointer: fine) {
       .step:hover { background: var(--bg-raised); }
     }
-
     .step-num {
+      font-family: var(--mono);
       font-size: 11px;
-      color: var(--dimmer);
-      letter-spacing: 0.06em;
+      color: var(--accent);
+      letter-spacing: .06em;
       margin-bottom: 20px;
       display: block;
     }
-
     .step-title {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--white);
-      letter-spacing: -0.02em;
+      color: var(--heading);
+      letter-spacing: -.015em;
       margin-bottom: 10px;
     }
-
-    .step-body { font-size: 12px; line-height: 1.65; color: var(--dim); }
+    .step-body { font-size: 13px; line-height: 1.65; color: var(--text-muted); }
 
     /* ─── TEAM ─── */
     .team-grid {
@@ -665,56 +511,49 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 1px;
       background: var(--border);
-      margin-top: 48px;
+      margin-top: 52px;
     }
-
     .team-card {
       background: var(--bg);
-      padding: 36px 32px;
+      padding: 40px 36px;
       transition: background 180ms ease;
     }
-
     @media (hover: hover) and (pointer: fine) {
       .team-card:hover { background: var(--bg-raised); }
     }
-
     .team-handle {
+      font-family: var(--mono);
       font-size: 11px;
-      color: var(--green);
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
+      color: var(--accent);
+      letter-spacing: .04em;
+      margin-bottom: 6px;
     }
-
-    .team-handle::before { content: '@'; }
-
     .team-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--white);
-      letter-spacing: -0.02em;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -.025em;
       margin-bottom: 4px;
     }
-
     .team-role {
-      font-size: 11px;
-      color: var(--dimmer);
-      letter-spacing: 0.06em;
-      margin-bottom: 20px;
-    }
-
-    .team-bio { font-size: 13px; line-height: 1.65; color: var(--dim); margin-bottom: 20px; }
-
-    .team-link {
       font-size: 12px;
+      color: var(--text-dimmer);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-family: var(--mono);
+    }
+    .team-bio { font-size: 14px; line-height: 1.7; color: var(--text-muted); margin-bottom: 24px; }
+    .team-link {
+      font-size: 13px;
       font-weight: 600;
-      color: var(--green);
+      color: var(--cta);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 4px;
       transition: gap 130ms ease;
     }
-
     @media (hover: hover) and (pointer: fine) {
       .team-link:hover { gap: 8px; }
     }
@@ -723,35 +562,38 @@
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 72px;
+      gap: 80px;
       align-items: start;
     }
-
-    .contact-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      margin-top: 36px;
-    }
-
-    .meta-item { display: flex; flex-direction: column; gap: 2px; }
-
+    .contact-meta { display: flex; flex-direction: column; gap: 24px; margin-top: 36px; }
+    .meta-item { display: flex; flex-direction: column; gap: 3px; }
     .meta-key {
+      font-family: var(--mono);
       font-size: 11px;
-      color: var(--dimmer);
-      letter-spacing: 0.06em;
+      color: var(--text-dimmer);
+      letter-spacing: .06em;
     }
+    .meta-value { font-size: 15px; color: var(--text); font-weight: 500; }
 
-    .meta-key::before { content: '--'; margin-right: 4px; }
-
-    .meta-value { font-size: 14px; color: var(--text); }
+    /* ─── DIVIDER ─── */
+    .rule-label {
+      font-size: 11px;
+      color: var(--text-dimmer);
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 52px 0;
+      font-family: var(--mono);
+    }
+    .rule-label::before, .rule-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
 
     /* ─── FOOTER ─── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-    }
-
+    footer { border-top: 1px solid var(--border); padding: 40px 0; }
     .footer-row {
       display: flex;
       align-items: center;
@@ -759,44 +601,35 @@
       flex-wrap: wrap;
       gap: 20px;
     }
-
     .footer-brand {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      color: var(--green);
+      color: var(--accent);
       text-decoration: none;
     }
-
-    .footer-brand::before { content: '> '; color: var(--dim); }
-
-    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
     .footer-links a {
-      font-size: 12px;
-      color: var(--dim);
+      font-size: 13px;
+      color: var(--text-muted);
       text-decoration: none;
+      font-weight: 500;
       transition: color 120ms ease;
     }
-
     .footer-links a:hover { color: var(--text); }
-
-    .footer-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
+    .footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .footer-coords, .footer-copy {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dimmer);
     }
-
-    .footer-coords { font-size: 11px; color: var(--dimmer); }
-    .footer-copy   { font-size: 11px; color: var(--dimmer); }
+    .footer-legal { display: flex; gap: 16px; }
+    .footer-legal a { font-size: 11px; color: var(--text-dimmer); text-decoration: none; }
 
     /* ─── RESPONSIVE ─── */
-    @media (max-width: 800px) {
+    @media (max-width: 860px) {
       .nav-links { display: none; }
-      .featured-grid, .analysis-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
-      .ls-header { grid-template-columns: 1fr; }
-      .svc-row { grid-template-columns: 1fr; }
-      .svc-price-col { text-align: left; }
+      .featured-grid, .analysis-grid, .contact-grid { grid-template-columns: 1fr; gap: 44px; }
+      .services-grid { grid-template-columns: 1fr; }
       .process-grid { grid-template-columns: repeat(2, 1fr); }
       .team-grid { grid-template-columns: 1fr; }
       .footer-row { flex-direction: column; align-items: flex-start; }
@@ -804,7 +637,6 @@
       .container { padding: 0 20px; }
       .section { padding: 72px 0; }
     }
-
     @media (max-width: 520px) {
       .process-grid { grid-template-columns: 1fr; }
     }
@@ -816,73 +648,64 @@
   <div class="nav-inner">
     <a href="/" class="nav-logo">bytebucht.io</a>
     <ul class="nav-links">
-      <li><a href="#services">services</a></li>
-      <li><a href="#analyse">analyse</a></li>
-      <li><a href="#ablauf">ablauf</a></li>
-      <li><a href="#team">team</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#analyse">Analyse</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#team">Team</a></li>
     </ul>
-    <a href="#kontakt" class="nav-cta">termin --free</a>
+    <a href="#kontakt" class="nav-cta">Erstgespräch →</a>
   </div>
 </nav>
 
 <main>
 
-<!-- ─── HERO ──────────────────────────────────────── -->
+<!-- ─── HERO ─────────────────────────────────────── -->
 <section class="hero">
   <div class="container">
-    <div class="prompt reveal">
-      <span class="prompt-path">~/bytebucht</span>
-      <span class="prompt-cmd">run</span>
-      <span class="prompt-flag">--env production --region kiel</span>
-    </div>
-
-    <div class="hero-output reveal">
-      <div class="output-line success">✓ build complete</div>
-      <div class="output-line success">✓ DSGVO compliant — no cookie banner</div>
-      <div class="output-line success">✓ SEO optimized</div>
-      <div class="output-line warn">→ deploying your next website...</div>
-    </div>
+    <span class="label reveal">Web-Agentur aus Kiel</span>
 
     <h1 class="h-xl reveal">
       Byte für Byte<br>
-      zu mehr <span id="typed-word">Umsatz.</span><span class="cursor" id="hero-cursor"></span>
+      zu mehr <em><span id="typed-word">Umsatz</span>.</em><span class="cursor" id="hero-cursor"></span>
     </h1>
 
     <p class="subtext reveal">
-      Web-Agentur aus Kiel. Wir bauen Websites und Shops,
-      die messbar für dein Unternehmen arbeiten.
+      Wir bauen Websites und Shops, die messbar für dein Unternehmen arbeiten —
+      ehrlich beraten, sauber umgesetzt, direkt mit uns.
     </p>
 
     <div class="hero-actions reveal">
-      <a href="#kontakt" class="btn btn-primary">Erstgespräch --free</a>
-      <a href="#services" class="btn btn-ghost">ls /services</a>
+      <a href="#kontakt" class="btn btn-primary">Erstgespräch vereinbaren</a>
+      <a href="#services" class="btn btn-ghost">Services ansehen</a>
     </div>
 
-    <div class="hero-flags reveal">
-      <div class="flag"><b>ehrlich</b></div>
-      <div class="flag"><b>DSGVO-konform</b></div>
-      <div class="flag"><b>SEO-optimiert</b></div>
-      <div class="flag"><b>no-cookie-banner</b></div>
+    <div class="hero-badges reveal">
+      <span class="badge">DSGVO-konform</span>
+      <span class="badge">Kein Cookie-Banner</span>
+      <span class="badge">SEO-optimiert</span>
+      <span class="badge">Ehrliche Beratung</span>
     </div>
   </div>
 </section>
 
-<!-- ─── FEATURED: KI-WEBSITE ─────────────────────── -->
-<section class="featured-section">
+<!-- ─── FEATURED: KI-WEBSITE ──────────────────────── -->
+<section class="section section-inset" id="ki-website">
   <div class="container">
     <div class="featured-grid">
       <div class="reveal">
-        <div class="feat-label">special · new</div>
-        <h2 class="h-md">Individuelle Website mit KI-Tools</h2>
+        <span class="label">Neu · KI-Website</span>
+        <h2 class="h-md">Individuelles Design<br>zum Vorlage-Preis.</h2>
         <div class="feat-price">
-          ab <span class="amount">990 €</span> zzgl. MwSt.
+          <span class="amount">990 €</span>
+          zzgl. MwSt. · Erster Entwurf nach ca. 1 Woche
         </div>
         <ul class="feat-list">
-          <li>Eigenes Design statt Baukasten-Vorlage</li>
-          <li>Erster Entwurf in der Regel nach einer Woche</li>
+          <li>Eigenes Design — kein Baukasten, keine Vorlage</li>
+          <li>Entwickelt mit KI-Tools, geprüft von uns</li>
           <li>DSGVO-konform, kein Cookie-Banner nötig</li>
+          <li>Hosting, SSL und Performance inklusive</li>
         </ul>
-        <a href="/ki-website/" class="btn btn-primary btn-sm">cat /ki-website/pakete</a>
+        <a href="#kontakt" class="btn btn-primary btn-sm">Angebot anfragen</a>
         <p class="feat-footnote">Entwickelt mit Claude von Anthropic. Geprüft von uns.</p>
       </div>
 
@@ -895,8 +718,8 @@
             <span class="term-title">bytebucht — build</span>
           </div>
           <div class="term-body">
-            <div class="term-line"><span class="g">$</span> bytebucht new --ai --client acme-gmbh</div>
-            <div class="term-line"><span class="d">  initializing project...</span></div>
+            <div class="term-line"><span class="g">$</span> bytebucht new --client acme-gmbh</div>
+            <div class="term-line"><span class="d">  initializing...</span></div>
             <div class="term-line"><span class="g">  ✓</span> design tokens generated</div>
             <div class="term-line"><span class="g">  ✓</span> components scaffolded</div>
             <div class="term-line"><span class="g">  ✓</span> DSGVO config applied</div>
@@ -910,211 +733,193 @@
   </div>
 </section>
 
-<!-- ─── SERVICES ─────────────────────────────────── -->
+<!-- ─── SERVICES ──────────────────────────────────── -->
 <section class="section" id="services">
   <div class="container">
-    <div class="prompt reveal">
-      <span class="prompt-path">~/bytebucht</span>
-      <span class="prompt-cmd">ls</span>
-      <span class="prompt-flag">/services -la</span>
+    <div class="reveal">
+      <span class="label">Was wir bauen</span>
+      <h2 class="h-lg">Unsere Services.</h2>
+      <p class="subtext" style="margin-top:14px;">
+        Von der kleinen Visitenkarte bis zum komplexen Konfigurator — wir finden die
+        richtige Lösung für dein Vorhaben.
+      </p>
     </div>
 
-    <div class="reveal">
-      <div class="ls-header">
-        <span>name</span>
-        <span>description</span>
-        <span style="text-align:right;">preis</span>
+    <div class="services-grid">
+      <div class="svc-card reveal">
+        <div class="svc-num">01</div>
+        <div class="svc-title">KI-Website</div>
+        <p class="svc-desc">Eigenes Design statt Baukasten. Entwickelt mit KI-Tools, geprüft von uns. Erster Entwurf in der Regel nach einer Woche.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Onepager</span>
+          <span class="svc-tag">Eigenes Design</span>
+          <span class="svc-tag">KI-gestützt</span>
+        </div>
+        <div class="svc-price">ab 990 € zzgl. MwSt.</div>
+        <a href="/ki-website/" class="svc-link">Mehr erfahren →</a>
       </div>
 
-      <div class="svc-row">
-        <div>
-          <div class="svc-name">ki-website</div>
-          <span style="font-size:11px;color:var(--green);letter-spacing:.04em;">// new</span>
+      <div class="svc-card reveal" style="transition-delay:60ms;">
+        <div class="svc-num">02</div>
+        <div class="svc-title">WordPress</div>
+        <p class="svc-desc">Maßgeschneiderte Websites für Corporate, Portfolio und Branchenlösungen. DSGVO-konform, SEO-optimiert und wartungsfreundlich.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Corporate</span>
+          <span class="svc-tag">SEO</span>
+          <span class="svc-tag">DSGVO</span>
         </div>
-        <div class="svc-desc">
-          Eigenes Design zum Vorlage-Preis. Entwickelt mit KI-Tools, geprüft von uns. Kein Cookie-Banner, keine Baukästen.
-          <div class="tag">
-            <span>onepager</span><span>eigenes-design</span><span>claude-anthropic</span>
-          </div>
-        </div>
-        <div class="svc-price-col">
-          990 €
-          <span class="label">zzgl. MwSt.</span>
-          <a href="/ki-website/" class="svc-link">→ pakete</a>
-        </div>
+        <div class="svc-price">Auf Anfrage</div>
+        <a href="/wordpress/" class="svc-link">Mehr erfahren →</a>
       </div>
 
-      <div class="svc-row">
-        <div class="svc-name">wordpress</div>
-        <div class="svc-desc">
-          Maßgeschneiderte Websites für Corporate, Portfolio und Branchenlösungen. DSGVO-konform, SEO-optimiert.
-          <div class="tag">
-            <span>corporate</span><span>seo</span><span>dsgvo</span>
-          </div>
+      <div class="svc-card reveal" style="transition-delay:120ms;">
+        <div class="svc-num">03</div>
+        <div class="svc-title">Shopify</div>
+        <p class="svc-desc">Professionelle Shops — von der Theme-Anpassung bis zu Custom Liquid Development. Performance-optimiert, mobilfreundlich, markengerecht.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">E-Commerce</span>
+          <span class="svc-tag">Liquid</span>
+          <span class="svc-tag">Performance</span>
         </div>
-        <div class="svc-price-col">
-          auf anfrage
-          <a href="/wordpress/" class="svc-link">→ mehr</a>
-        </div>
+        <div class="svc-price">Auf Anfrage</div>
+        <a href="/shopify/" class="svc-link">Mehr erfahren →</a>
       </div>
 
-      <div class="svc-row">
-        <div class="svc-name">shopify</div>
-        <div class="svc-desc">
-          Professionelle Shops — von Theme-Anpassung bis Custom Liquid. Performance-optimiert, mobilfreundlich.
-          <div class="tag">
-            <span>e-commerce</span><span>liquid</span><span>performance</span>
-          </div>
+      <div class="svc-card reveal" style="transition-delay:180ms;">
+        <div class="svc-num">04</div>
+        <div class="svc-title">Webentwicklung</div>
+        <p class="svc-desc">Interaktive Kalkulatoren, 3D-Konfiguratoren, maßgeschneiderte Web-Apps — wenn Standardlösungen nicht weit genug gehen.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Web-Apps</span>
+          <span class="svc-tag">Konfiguratoren</span>
+          <span class="svc-tag">Custom</span>
         </div>
-        <div class="svc-price-col">
-          auf anfrage
-          <a href="/shopify/" class="svc-link">→ mehr</a>
-        </div>
+        <div class="svc-price">Auf Anfrage</div>
+        <a href="/webentwicklung/" class="svc-link">Mehr erfahren →</a>
       </div>
 
-      <div class="svc-row">
-        <div class="svc-name">webentwicklung</div>
-        <div class="svc-desc">
-          Interaktive Kalkulatoren, 3D-Konfiguratoren, Web-Apps — wenn Standard nicht reicht.
-          <div class="tag">
-            <span>web-apps</span><span>konfiguratoren</span><span>custom</span>
-          </div>
+      <div class="svc-card reveal" style="transition-delay:240px; grid-column: span 2;">
+        <div class="svc-num">05 · Branchenlösung</div>
+        <div class="svc-title">Gastro-Website</div>
+        <p class="svc-desc" style="max-width:600px;">Digitale Speisekarte statt PDF, aktuelle Öffnungszeiten und Reservierungen mit einem Klick. Für Restaurants, Cafés und Bars — die Website, die die Küche verdient.</p>
+        <div class="svc-tags">
+          <span class="svc-tag">Gastronomie</span>
+          <span class="svc-tag">Reservierung</span>
+          <span class="svc-tag">Speisekarte</span>
         </div>
-        <div class="svc-price-col">
-          auf anfrage
-          <a href="/webentwicklung/" class="svc-link">→ mehr</a>
-        </div>
-      </div>
-
-      <div class="svc-row">
-        <div>
-          <div class="svc-name">gastro</div>
-          <span style="font-size:11px;color:var(--dim);letter-spacing:.04em;">// branch:food</span>
-        </div>
-        <div class="svc-desc">
-          Digitale Speisekarte, Öffnungszeiten, Reservierungen. Für Restaurants, Cafés und Bars.
-          <div class="tag">
-            <span>gastronomie</span><span>reservierung</span><span>speisekarte</span>
-          </div>
-        </div>
-        <div class="svc-price-col">
-          1.290 €
-          <span class="label">zzgl. MwSt.</span>
-          <a href="/gastro/" class="svc-link">→ pakete</a>
-        </div>
+        <div class="svc-price">ab 1.290 € zzgl. MwSt.</div>
+        <a href="/gastro/" class="svc-link">Mehr erfahren →</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── FREE ANALYSIS ────────────────────────────── -->
-<section class="section" id="analyse" style="background:var(--bg-inset);">
+<!-- ─── FREE ANALYSIS ─────────────────────────────── -->
+<section class="section section-alt" id="analyse">
   <div class="container">
     <div class="analysis-grid">
       <div class="reveal">
-        <div class="prompt" style="margin-bottom:32px;">
-          <span class="prompt-cmd">analyse</span>
-          <span class="prompt-flag">--free --no-obligation</span>
-        </div>
+        <span class="label">Kostenlos &amp; unverbindlich</span>
         <h2 class="h-lg">Deine Website unter der Lupe.</h2>
         <p class="subtext" style="margin-top:16px;">
-          Wir analysieren deine Website oder deinen Shop auf Usability, Performance und SEO.
+          Wir schauen uns deine Website oder deinen Shop genau an und sagen dir,
+          was wirklich zu verbessern ist.
         </p>
         <ul class="check-list">
-          <li>Webanalyse nach Best Practices in UX & UI</li>
-          <li>Performance- & SEO-Check</li>
-          <li>Konkrete Maßnahmen zur Umsetzung</li>
-          <li>Ergebnis innerhalb von einer Woche</li>
+          <li>Analyse nach Best Practices in UX &amp; UI</li>
+          <li>Performance- &amp; SEO-Check</li>
+          <li>Konkrete Handlungsempfehlungen</li>
+          <li>Ergebnis innerhalb einer Woche</li>
         </ul>
+        <div style="margin-top:8px;">
+          <div class="feat-footnote">100% kostenlos · kein Spam · keine Verpflichtung</div>
+        </div>
       </div>
 
       <div class="reveal" style="transition-delay:80ms;">
         <form class="form" onsubmit="return false;" novalidate>
           <div class="form-group">
-            <label class="form-label" for="a-url">input website-url</label>
+            <label class="form-label" for="a-url">Deine Website</label>
             <input class="form-input" type="url" id="a-url" placeholder="https://deine-website.de">
           </div>
           <div class="form-group">
-            <label class="form-label" for="a-email">input email</label>
+            <label class="form-label" for="a-email">E-Mail-Adresse</label>
             <input class="form-input" type="email" id="a-email" placeholder="name@beispiel.de">
           </div>
-          <button type="submit" class="btn btn-primary form-submit">run analyse --submit</button>
-          <p class="form-hint">100% kostenlos · kein spam · kein haken</p>
+          <button type="submit" class="btn btn-primary form-submit">Analyse anfordern</button>
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ─── PROCESS ──────────────────────────────────── -->
+<!-- ─── PROCESS ───────────────────────────────────── -->
 <section class="section" id="ablauf">
   <div class="container">
-    <div class="prompt reveal" style="margin-bottom:32px;">
-      <span class="prompt-cmd">cat</span>
-      <span class="prompt-flag">/docs/ablauf.md</span>
+    <div class="reveal">
+      <span class="label">Wie wir arbeiten</span>
+      <h2 class="h-lg">In 4 Schritten<br>zu deinem Projekt.</h2>
+      <p class="subtext" style="margin-top:16px;">
+        Wie eine gute Segelroute: klar geplant, mit festen Wegpunkten —
+        und du weißt jederzeit, wo wir stehen.
+      </p>
     </div>
-    <h2 class="h-lg reveal">In 4 Schritten<br>zu deinem Projekt.</h2>
-    <p class="subtext reveal" style="margin-top:16px;">
-      Wie eine gute Segelroute: klar geplant, mit festen Wegpunkten.
-    </p>
 
     <div class="process-grid">
-      <div class="step reveal" style="--delay:0ms;">
-        <span class="step-num">01 / analyse</span>
+      <div class="step reveal">
+        <span class="step-num">01</span>
         <div class="step-title">Bedarfsanalyse</div>
-        <p class="step-body">Kostenloses Erstgespräch. Wir verstehen dein Projekt, deine Ziele und machen technische Empfehlungen.</p>
+        <p class="step-body">Kostenloses Erstgespräch. Wir verstehen dein Projekt und deine Ziele, bevor wir eine Empfehlung aussprechen.</p>
       </div>
-      <div class="step reveal" style="--delay:60ms;">
-        <span class="step-num">02 / design</span>
-        <div class="step-title">Konzept & Design</div>
-        <p class="step-body">Wireframes, Design-Entwurf — mit Feedback-Schleife, bis alles stimmt.</p>
+      <div class="step reveal" style="transition-delay:60ms;">
+        <span class="step-num">02</span>
+        <div class="step-title">Konzept &amp; Design</div>
+        <p class="step-body">Wireframes und Designentwurf mit klarer Feedback-Schleife — wir bauen erst weiter, wenn alles stimmt.</p>
       </div>
-      <div class="step reveal" style="--delay:120ms;">
-        <span class="step-num">03 / build</span>
+      <div class="step reveal" style="transition-delay:120ms;">
+        <span class="step-num">03</span>
         <div class="step-title">Entwicklung</div>
-        <p class="step-body">Wir bauen mit laufenden Updates und integrieren dein Feedback direkt in den Prozess.</p>
+        <p class="step-body">Regelmäßige Updates, direktes Feedback integriert. Keine Black Box, kein wochenlanger Funkstille.</p>
       </div>
-      <div class="step reveal" style="--delay:180ms;">
-        <span class="step-num">04 / deploy</span>
-        <div class="step-title">Launch & Support</div>
+      <div class="step reveal" style="transition-delay:180ms;">
+        <span class="step-num">04</span>
+        <div class="step-title">Launch &amp; Support</div>
         <p class="step-body">Go-Live, Hosting-Setup, Performance-Checks. Nacharbeiten sind selbstverständlich inklusive.</p>
       </div>
     </div>
 
     <div style="text-align:center;" class="reveal">
-      <a href="#kontakt" class="btn btn-primary">bytebucht start --project</a>
-      <div style="font-size:11px;color:var(--dimmer);margin-top:12px;">
-        // kostenlos · ~30 min · keine verpflichtung
-      </div>
+      <a href="#kontakt" class="btn btn-primary">Kostenloses Erstgespräch →</a>
+      <div class="form-hint" style="margin-top:12px;">ca. 30 Minuten · kostenlos · keine Verpflichtung</div>
     </div>
   </div>
 </section>
 
-<!-- ─── TEAM ─────────────────────────────────────── -->
-<section class="section" id="team" style="background:var(--bg-inset);">
+<!-- ─── TEAM ──────────────────────────────────────── -->
+<section class="section section-inset" id="team">
   <div class="container">
-    <div class="prompt reveal" style="margin-bottom:32px;">
-      <span class="prompt-cmd">cat</span>
-      <span class="prompt-flag">/team/members.json</span>
+    <div class="reveal">
+      <span class="label">Wer wir sind</span>
+      <h2 class="h-lg">Zwei Köpfe,<br>eine Bucht.</h2>
+      <p class="subtext" style="margin-top:16px;">
+        Du sprichst direkt mit den Menschen, die dein Projekt umsetzen —
+        kein Vertrieb, keine Mittelsmänner.
+      </p>
     </div>
-    <h2 class="h-lg reveal">Zwei Köpfe,<br>eine Bucht.</h2>
-    <p class="subtext reveal" style="margin-top:16px;">
-      Du sprichst direkt mit den Menschen, die dein Projekt umsetzen.
-    </p>
     <div class="team-grid">
       <div class="team-card reveal">
         <div class="team-handle">leif.sawitzki</div>
         <div class="team-name">Leif Sawitzki</div>
-        <div class="team-role">UX-EXPERTE · SHOPIFY-ENTWICKLER</div>
-        <p class="team-bio">E-Commerce fasziniert mich seit Jahren. Fokus auf UX, Webentwicklung und nutzerzentriertem Design — vor allem für Shopify und WordPress.</p>
-        <a href="https://linkedin.com/in/leif-sawitzki" class="team-link" target="_blank" rel="noopener">linkedin →</a>
+        <div class="team-role">UX · Shopify · E-Commerce</div>
+        <p class="team-bio">E-Commerce fasziniert mich seit Jahren. Fokus auf nutzerzentriertes Design und saubere Umsetzung — vor allem für Shopify und WordPress.</p>
+        <a href="https://linkedin.com/in/leif-sawitzki" class="team-link" target="_blank" rel="noopener">LinkedIn →</a>
       </div>
       <div class="team-card reveal" style="transition-delay:60ms;">
         <div class="team-handle">jannis.wiggert</div>
         <div class="team-name">Jannis Wiggert</div>
-        <div class="team-role">WEBDEVELOPER · WORDPRESS-EXPERTE</div>
+        <div class="team-role">Entwicklung · WordPress · Web-Apps</div>
         <p class="team-bio">Wirtschaftsinformatik mit Leidenschaft für digitale Souveränität und Open Source. Kontinuierliche Weiterbildung für modernste Lösungen.</p>
-        <a href="https://linkedin.com/in/jannis-wiggert" class="team-link" target="_blank" rel="noopener">linkedin →</a>
+        <a href="https://linkedin.com/in/jannis-wiggert" class="team-link" target="_blank" rel="noopener">LinkedIn →</a>
       </div>
     </div>
   </div>
@@ -1125,52 +930,50 @@
   <div class="container">
     <div class="contact-grid">
       <div class="reveal">
-        <div class="prompt" style="margin-bottom:32px;">
-          <span class="prompt-cmd">send</span>
-          <span class="prompt-flag">--to bytebucht</span>
-        </div>
+        <span class="label">Lass uns reden</span>
         <h2 class="h-lg">Zeit, dein Projekt<br>online zu bringen.</h2>
         <p class="subtext" style="margin-top:16px;">
           Eine kurze Nachricht genügt. Wir melden uns innerhalb eines Werktags.
         </p>
         <div class="contact-meta">
           <div class="meta-item">
-            <span class="meta-key">location</span>
+            <span class="meta-key">Standort</span>
             <span class="meta-value">Kiel, Schleswig-Holstein</span>
           </div>
           <div class="meta-item">
-            <span class="meta-key">response-time</span>
-            <span class="meta-value">innerhalb eines Werktags</span>
+            <span class="meta-key">Antwortzeit</span>
+            <span class="meta-value">Innerhalb eines Werktags</span>
           </div>
           <div class="meta-item">
-            <span class="meta-key">coordinates</span>
-            <span class="meta-value" style="color:var(--dim);">54°19'N · 10°08'E</span>
+            <span class="meta-key">Koordinaten</span>
+            <span class="meta-value" style="font-family:var(--mono);font-size:13px;color:var(--text-muted);">54°19'N · 10°08'E</span>
           </div>
         </div>
       </div>
 
-      <form class="form reveal" onsubmit="return false;" novalidate style="transition-delay:80ms;gap:16px;">
+      <form class="form reveal" onsubmit="return false;" novalidate style="transition-delay:80ms;">
         <div class="form-group">
-          <label class="form-label" for="c-name">input name</label>
+          <label class="form-label" for="c-name">Name</label>
           <input class="form-input" type="text" id="c-name" placeholder="Max Mustermann">
         </div>
         <div class="form-group">
-          <label class="form-label" for="c-email">input email</label>
+          <label class="form-label" for="c-email">E-Mail</label>
           <input class="form-input" type="email" id="c-email" placeholder="name@beispiel.de">
         </div>
         <div class="form-group">
-          <label class="form-label" for="c-msg">input message</label>
-          <textarea class="form-textarea" id="c-msg" placeholder="Erzähl uns kurz von deinem Projekt..."></textarea>
+          <label class="form-label" for="c-msg">Dein Projekt</label>
+          <textarea class="form-textarea" id="c-msg" placeholder="Erzähl uns kurz, was du vorhast..."></textarea>
         </div>
         <div class="form-consent">
           <input type="checkbox" id="c-consent">
           <label class="form-consent-text" for="c-consent">
-            Ich stimme der Verarbeitung meiner Daten gemäß der <a href="/datenschutz/">Datenschutzerklärung</a> zu.
+            Ich stimme der Verarbeitung meiner Daten gemäß der
+            <a href="/datenschutz/">Datenschutzerklärung</a> zu.
           </label>
         </div>
-        <button type="submit" class="btn btn-primary form-submit">send --message</button>
-        <div class="or-rule"><span>or</span></div>
-        <a href="#" class="btn btn-ghost" style="justify-content:center;">cal --book-slot</a>
+        <button type="submit" class="btn btn-primary form-submit">Nachricht senden →</button>
+        <div class="or-rule"><span>oder</span></div>
+        <a href="#" class="btn btn-ghost" style="justify-content:center;">Termin direkt buchen</a>
       </form>
     </div>
   </div>
@@ -1183,18 +986,18 @@
     <div class="footer-row">
       <a href="/" class="footer-brand">bytebucht.io</a>
       <nav class="footer-links">
-        <a href="/ki-website/">ki-website</a>
-        <a href="/wordpress/">wordpress</a>
-        <a href="/shopify/">shopify</a>
-        <a href="/webentwicklung/">webentwicklung</a>
-        <a href="/gastro/">gastro</a>
+        <a href="/ki-website/">KI-Website</a>
+        <a href="/wordpress/">WordPress</a>
+        <a href="/shopify/">Shopify</a>
+        <a href="/webentwicklung/">Webentwicklung</a>
+        <a href="/gastro/">Gastro</a>
       </nav>
       <div class="footer-right">
-        <div class="footer-coords">54°19'N · 10°08'E</div>
+        <div class="footer-coords">54°19'N · 10°08'E · Kiel</div>
         <div class="footer-copy">© 2026 bytebucht.io</div>
-        <div style="display:flex;gap:16px;">
-          <a href="/impressum/" style="font-size:11px;color:var(--dimmer);text-decoration:none;">impressum</a>
-          <a href="/datenschutz/" style="font-size:11px;color:var(--dimmer);text-decoration:none;">datenschutz</a>
+        <div class="footer-legal">
+          <a href="/impressum/">Impressum</a>
+          <a href="/datenschutz/">Datenschutz</a>
         </div>
       </div>
     </div>
@@ -1202,52 +1005,39 @@
 </footer>
 
 <script>
-  // Typing animation
-  // Purpose: prevent jarring word-swap in hero; frequency = page load (rare) → allowed
-  // Tool: JS textContent + CSS opacity for cursor; no library needed
+  // Typing animation — purpose: prevent jarring word-swap in hero; frequency = page load → allowed
   (function() {
-    var words = ['Umsatz.', 'Kunden.', 'Zeit.', 'Optimierung.'];
+    var words = ['Umsatz', 'Kunden', 'Zeit', 'Optimierung'];
     var el = document.getElementById('typed-word');
     var cursor = document.getElementById('hero-cursor');
     if (!el || !cursor) return;
 
-    var wordIndex = 0;
-    var charIndex = words[0].length; // start fully typed
-    var isDeleting = true;           // begin by deleting after initial pause
+    var wordIndex  = 0;
+    var charIndex  = words[0].length;
+    var isDeleting = true;
 
-    var SPEED_TYPE   = 80;   // ms per character when typing
-    var SPEED_DELETE = 45;   // ms per character when deleting (faster = snappier)
-    var PAUSE_AFTER  = 1800; // ms pause after word is fully typed
-    var PAUSE_BEFORE = 300;  // ms pause before typing next word
+    var SPEED_TYPE   = 80;
+    var SPEED_DELETE = 45;
+    var PAUSE_AFTER  = 1900;
+    var PAUSE_BEFORE = 300;
 
     function typeStep() {
       var current = words[wordIndex];
-
-      if (isDeleting) {
-        charIndex--;
-      } else {
-        charIndex++;
-      }
-
+      if (isDeleting) { charIndex--; } else { charIndex++; }
       el.textContent = current.slice(0, charIndex);
 
       var delay = isDeleting ? SPEED_DELETE : SPEED_TYPE;
+      cursor.style.opacity = '1';
 
       if (!isDeleting && charIndex === current.length) {
-        // Word fully typed — pause, then delete
         delay = PAUSE_AFTER;
         isDeleting = true;
-        cursor.style.opacity = ''; // restore CSS blink
+        cursor.style.opacity = '';
       } else if (isDeleting && charIndex === 0) {
-        // Word deleted — advance and pause before typing next
         isDeleting = false;
         wordIndex = (wordIndex + 1) % words.length;
         delay = PAUSE_BEFORE;
-        cursor.style.opacity = '1'; // solid cursor while typing starts
-      } else {
-        cursor.style.opacity = '1'; // solid while mid-typing or mid-deleting
       }
-
       setTimeout(typeStep, delay);
     }
 
@@ -1258,32 +1048,30 @@
       }, 2800);
       return;
     }
-
-    // Initial pause before first delete — user reads the first word
-    setTimeout(typeStep, 2000);
+    setTimeout(typeStep, 2200);
   })();
 
   // Nav scroll state
-  const nav = document.getElementById('nav');
-  let tick = false;
-  window.addEventListener('scroll', () => {
-    if (!tick) {
-      requestAnimationFrame(() => {
+  var nav = document.getElementById('nav');
+  var navTicking = false;
+  window.addEventListener('scroll', function() {
+    if (!navTicking) {
+      requestAnimationFrame(function() {
         nav.classList.toggle('scrolled', window.scrollY > 12);
-        tick = false;
+        navTicking = false;
       });
-      tick = true;
+      navTicking = true;
     }
   }, { passive: true });
 
   // Scroll reveal
-  const els = document.querySelectorAll('.reveal');
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
+  var revealEls = document.querySelectorAll('.reveal');
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
       if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
     });
   }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-  els.forEach(el => obs.observe(el));
+  revealEls.forEach(function(el) { obs.observe(el); });
 </script>
 
 </body>
